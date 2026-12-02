@@ -1,0 +1,14 @@
+# VS Code / Eclipse metadata
+.vscode/
+.settings/
+.classpath
+.project
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Maven и Java
+target/
+*.class
+.DS_Store
