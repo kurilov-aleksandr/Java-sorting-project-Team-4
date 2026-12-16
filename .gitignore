@@ -12,3 +12,6 @@
 target/
 *.class
 .DS_Store
+
+# other
+mvn

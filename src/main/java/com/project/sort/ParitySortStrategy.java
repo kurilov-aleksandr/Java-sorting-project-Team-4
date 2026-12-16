@@ -1,8 +1,10 @@
 package com.project.sort;
 
+import com.project.collection.CustomArrayList;
 import com.project.collection.CustomList;
 import java.util.Comparator;
 import java.util.function.ToIntFunction;
+
 
 public class ParitySortStrategy<T> implements SortStrategy<T> {
 
@@ -28,9 +30,33 @@ public class ParitySortStrategy<T> implements SortStrategy<T> {
         if (comparator == null) {
             throw new IllegalArgumentException("comparator must not be null");
         }
-        Comparator<T> byParityThenValue = Comparator
-                .comparingInt((T item) -> Math.abs(keyExtractor.applyAsInt(item)) % 2)
-                .thenComparing(comparator);
-        delegate.sort(list, byParityThenValue);
+
+        int size = list.size();
+        if (size < 2) {
+            return;
+        }
+
+        CustomList<T> evenElements = new CustomArrayList<>();
+        int[] evenIndices = new int[size];
+        int evenCount = 0;
+
+        for (int index = 0; index < size; index++) {
+            T element = list.get(index);
+            if (keyExtractor.applyAsInt(element) % 2 == 0) {
+                evenElements.add(element);
+                evenIndices[evenCount] = index;
+                evenCount++;
+            }
+        }
+
+        if (evenCount < 2) {
+            return;
+        }
+
+        delegate.sort(evenElements, comparator);
+
+        for (int i = 0; i < evenCount; i++) {
+            list.set(evenIndices[i], evenElements.get(i));
+        }
     }
 }
