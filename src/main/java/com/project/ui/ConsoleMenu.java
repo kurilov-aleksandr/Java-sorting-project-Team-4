@@ -120,8 +120,7 @@ public class ConsoleMenu {
         OptionalInt sizeOpt = inputReader.readIntInRange(
                 "Введите количество автобусов (1-" + MAX_COLLECTION_SIZE + "): ",
                 1,
-                MAX_COLLECTION_SIZE
-        );
+                MAX_COLLECTION_SIZE);
         if (sizeOpt.isEmpty()) {
             return;
         }
@@ -142,8 +141,7 @@ public class ConsoleMenu {
         OptionalInt sizeOpt = inputReader.readIntInRange(
                 "Введите максимальное количество записей (1-" + MAX_COLLECTION_SIZE + "): ",
                 1,
-                MAX_COLLECTION_SIZE
-        );
+                MAX_COLLECTION_SIZE);
         if (sizeOpt.isEmpty()) {
             return;
         }
@@ -220,8 +218,7 @@ public class ConsoleMenu {
             OptionalInt strategyChoice = inputReader.readIntInRange(
                     "Алгоритм (0-" + names.length + "): ",
                     0,
-                    names.length
-            );
+                    names.length);
             if (strategyChoice.isEmpty() || strategyChoice.getAsInt() == 0) {
                 return;
             }
@@ -264,8 +261,7 @@ public class ConsoleMenu {
         OptionalInt fieldChoice = inputReader.readIntInRange(
                 "Поле (0-" + fields.length + "): ",
                 0,
-                fields.length
-        );
+                fields.length);
         if (fieldChoice.isEmpty() || fieldChoice.getAsInt() == 0) {
             return Optional.empty();
         }
@@ -315,8 +311,7 @@ public class ConsoleMenu {
                 OptionalInt mileage = inputReader.readIntInRange(
                         "Введите искомый пробег (" + Bus.MIN_MILEAGE + ".." + Bus.MAX_MILEAGE + "): ",
                         Bus.MIN_MILEAGE,
-                        Bus.MAX_MILEAGE
-                );
+                        Bus.MAX_MILEAGE);
                 yield mileage.isPresent()
                         ? Optional.of(Bus.builder()
                                 .number(PLACEHOLDER)
